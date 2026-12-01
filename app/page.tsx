@@ -22,7 +22,7 @@ export default function WeddingPage() {
   const [palette, setPalette] = useState<PaletteId>("royal-gold");
 
   // public/envelope.mp4 ဖိုင် ထည့်ထားရင် true ပြောင်းပါ (မရှိသေးရင် false ထားပါ)
-  const useVideoEnvelope = false;
+  const useVideoEnvelope = true;
 
   const startBackgroundMusic = () => {
     const audio = (document.getElementById("bg-audio") ||
