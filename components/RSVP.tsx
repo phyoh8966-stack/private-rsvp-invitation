@@ -68,17 +68,19 @@ export default function RSVP() {
     <section id="rsvp" className="bg-[var(--theme-soft)] px-5 py-24 sm:px-8 sm:py-28">
       <div className="mx-auto max-w-2xl">
         <div className="text-center">
-          <p className="section-kicker">လူကြီးမင်းအတွက် နေရာလေး စီစဉ်ထားပါသည်</p>
-          <h2 className="font-display mt-4 text-4xl font-light sm:text-5xl">
+          <p className="text-xs font-medium tracking-normal text-[var(--theme-accent-strong)]">
+            လူကြီးမင်းအတွက် နေရာလေး စီစဉ်ထားပါသည်
+          </p>
+          <h2 className="font-display mt-3 text-3xl font-light leading-[1.65] sm:text-5xl sm:leading-[1.5]">
             မင်္ဂလာပွဲသို့ ကြွရောက်ချီးမြှင့်ပါမည်လား?
           </h2>
-          <p className="mt-4 text-sm leading-7 text-stone-500">
+          <p className="mt-4 text-sm leading-8 text-stone-500">
             ၂၀၂၇ ခုနှစ်၊ မေလ (၁) ရက်နေ့ နောက်ဆုံးထား၍ အကြောင်းပြန်ကြားပေးပါရန် မေတ္တာရပ်ခံအပ်ပါသည်။ လူကြီးမင်းတို့ ကြွရောက်ချီးမြှင့်ခြင်းသည် ကျွန်ုပ်တို့အတွက် အထူးဂုဏ်ယူဝမ်းမြောက်စရာ ဖြစ်ပါသည်။
           </p>
         </div>
 
         <form onSubmit={handleSubmit} className="mt-10 space-y-5 bg-[var(--theme-surface)] p-6 sm:p-9">
-          <label className="block text-xs text-stone-600">
+          <label className="block text-xs leading-relaxed text-stone-600">
             လူကြီးမင်း၏ အမည်အပြည့်အစုံ *
             <input
               required
@@ -91,11 +93,11 @@ export default function RSVP() {
           </label>
 
           <fieldset>
-            <legend className="mb-3 text-xs text-stone-600">
+            <legend className="mb-3 text-xs leading-relaxed text-stone-600">
               မင်္ဂလာပွဲသို့ တက်ရောက်နိုင်ခြင်း ရှိ/မရှိ? *
             </legend>
             <div className="flex flex-wrap gap-3">
-              <label className="flex cursor-pointer items-center gap-2 rounded-full border border-stone-200 px-4 py-2.5 text-xs has-[:checked]:border-[var(--theme-accent)] has-[:checked]:bg-[var(--theme-soft)]">
+              <label className="flex cursor-pointer items-center gap-2 rounded-full border border-stone-200 px-4 py-2.5 text-xs leading-relaxed has-[:checked]:border-[var(--theme-accent)] has-[:checked]:bg-[var(--theme-soft)]">
                 <input
                   required
                   type="radio"
@@ -105,7 +107,7 @@ export default function RSVP() {
                 />{" "}
                 ဝမ်းမြောက်စွာ တက်ရောက်ပါမည်
               </label>
-              <label className="flex cursor-pointer items-center gap-2 rounded-full border border-stone-200 px-4 py-2.5 text-xs has-[:checked]:border-[var(--theme-accent)] has-[:checked]:bg-[var(--theme-soft)]">
+              <label className="flex cursor-pointer items-center gap-2 rounded-full border border-stone-200 px-4 py-2.5 text-xs leading-relaxed has-[:checked]:border-[var(--theme-accent)] has-[:checked]:bg-[var(--theme-soft)]">
                 <input
                   required
                   type="radio"
@@ -118,7 +120,7 @@ export default function RSVP() {
             </div>
           </fieldset>
 
-          <label className="block text-xs text-stone-600">
+          <label className="block text-xs leading-relaxed text-stone-600">
             တက်ရောက်မည့် လူဦးရေ
             <select
               name="guests"
@@ -133,7 +135,7 @@ export default function RSVP() {
             </select>
           </label>
 
-          <label className="block text-xs text-stone-600">
+          <label className="block text-xs leading-relaxed text-stone-600">
             ဆက်သွယ်ရန် ဖုန်းနံပါတ်
             <input
               name="phone"
@@ -145,25 +147,25 @@ export default function RSVP() {
             />
           </label>
 
-          <label className="block text-xs text-stone-600">
+          <label className="block text-xs leading-relaxed text-stone-600">
             မင်္ဂလာမောင်နှံအတွက် ဆုမွန်ကောင်းစကား{" "}
             <span className="text-stone-400">(မင်္ဂလာမောင်နှံထံ တိုက်ရိုက်ပေးပို့မည်)</span>
             <textarea
               name="wish"
               rows={3}
               maxLength={500}
-              className="mt-2 w-full resize-y border-b border-stone-300 bg-transparent px-0 py-3 text-sm outline-none focus:border-[var(--theme-accent)]"
+              className="mt-2 w-full resize-y border-b border-stone-300 bg-transparent px-0 py-3 text-sm leading-relaxed outline-none focus:border-[var(--theme-accent)]"
               placeholder="ကြည်နူးဖွယ် ဆုမွန်ကောင်းစကားလေး ရေးသားပေးပါ..."
             />
           </label>
 
           {error && (
-            <p role="alert" className="text-sm text-red-700">
+            <p role="alert" className="text-sm leading-relaxed text-red-700">
               {error}
             </p>
           )}
           {submitted && (
-            <p role="status" className="text-sm text-[var(--theme-accent-strong)]">
+            <p role="status" className="text-sm leading-relaxed text-[var(--theme-accent-strong)]">
               ကျေးဇူးတင်ပါသည်! လူကြီးမင်း၏ အကြောင်းပြန်ကြားချက်နှင့် ဆုမွန်ကောင်းစကားကို မင်္ဂလာမောင်နှံထံ ပေးပို့ပြီးပါပြီ။
             </p>
           )}
@@ -171,7 +173,7 @@ export default function RSVP() {
           <button
             type="submit"
             disabled={submitting}
-            className="inline-flex items-center gap-2 rounded-full bg-[var(--theme-accent-strong)] px-6 py-3 text-xs font-medium tracking-wide text-white transition hover:bg-[var(--theme-accent)] disabled:opacity-50"
+            className="inline-flex items-center gap-2 rounded-full bg-[var(--theme-accent-strong)] px-6 py-3 text-xs font-medium tracking-normal text-white transition hover:bg-[var(--theme-accent)] disabled:opacity-50"
           >
             {submitting ? "ပေးပို့နေပါသည်..." : "အတည်ပြုပေးပို့မည်"} <Send size={13} />
           </button>
