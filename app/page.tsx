@@ -34,7 +34,7 @@ export default function WeddingPage() {
     }
   };
 
-  // Stage 1: ဗီဒီယိုအကွက်ကို နှိပ်လိုက်တာနဲ့ ဗီဒီယို စဖွင့်မယ် + သီချင်းစဖွင့်မယ်
+  // Stage 1: Full Screen ဗီဒီယိုကို နှိပ်လိုက်တာနဲ့ စဖွင့်မယ် + သီချင်းစဖွင့်မယ်
   const handleStartEnvelope = () => {
     if (isEnvelopeOpening) return;
     setIsEnvelopeOpening(true);
@@ -89,36 +89,33 @@ export default function WeddingPage() {
           INTRO OVERLAY (Stage 1 -> Stage 2 -> Stage 3)
          ============================================================ */}
       <AnimatePresence mode="wait">
-        {/* STAGE 1: စာအိတ်အကွက်နေရာတွင် ဖိတ်စာပွင့်သည့် Video */}
+        {/* STAGE 1: Full Screen Envelope Opening Video */}
         {introStage === "envelope" && (
           <motion.div
             key="intro-envelope"
             exit={{ opacity: 0 }}
-            transition={{ duration: 1.1 }}
+            transition={{ duration: 1.0 }}
             onClick={handleStartEnvelope}
-            className="fixed inset-0 z-[80] flex cursor-pointer items-center justify-center overflow-hidden bg-[#F5EFE2] px-4"
+            className="fixed inset-0 z-[80] flex cursor-pointer items-center justify-center overflow-hidden bg-[#F5EFE2]"
           >
-            {/* Video Frame (ယခင် 4-Flap အကွက်နေရာ) */}
-            <div className="relative flex h-72 w-80 items-center justify-center overflow-hidden rounded-xl border border-[#DFD2BC] bg-[#FAF6EC] shadow-2xl sm:h-80 sm:w-96">
-              <video
-                ref={videoRef}
-                src="/envelope.mp4"
-                playsInline
-                muted
-                preload="auto"
-                onEnded={() => setIntroStage("names")}
-                onError={() => setIntroStage("names")}
-                className="h-full w-full object-cover"
-              />
+            <video
+              ref={videoRef}
+              src="/envelope.mp4"
+              playsInline
+              muted
+              preload="auto"
+              onEnded={() => setIntroStage("names")}
+              onError={() => setIntroStage("names")}
+              className="h-full w-full object-cover"
+            />
 
-              {!isEnvelopeOpening && (
-                <div className="pointer-events-none absolute inset-x-0 bottom-4 flex justify-center">
-                  <span className="rounded-full border border-[#D8CBB8] bg-[#FAF7EE]/90 px-4 py-1.5 text-[10px] font-medium uppercase tracking-[0.22em] text-[#5C4D3C] shadow-sm backdrop-blur-xs">
-                    ဖိတ်စာဖွင့်ရန် နှိပ်ပါ
-                  </span>
-                </div>
-              )}
-            </div>
+            {!isEnvelopeOpening && (
+              <div className="pointer-events-none absolute inset-x-0 bottom-14 z-10 flex justify-center">
+                <span className="rounded-full border border-[#D8CBB8] bg-[#FAF7EE]/90 px-6 py-2.5 text-[11px] font-medium uppercase tracking-[0.25em] text-[#5C4D3C] shadow-md backdrop-blur-xs">
+                  ဖိတ်စာဖွင့်ရန် နှိပ်ပါ
+                </span>
+              </div>
+            )}
           </motion.div>
         )}
 
