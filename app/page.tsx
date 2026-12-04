@@ -10,7 +10,7 @@ import Gallery from "@/components/Gallery";
 import LoveNote from "@/components/LoveNote";
 import MusicPlayer from "@/components/MusicPlayer";
 import RSVP from "@/components/RSVP";
-import { Phone, Heart } from "lucide-react";
+import { Phone } from "lucide-react";
 import ContactUs from "@/components/ContactUs";
 
 type IntroStage = "envelope" | "names" | "save-the-date" | "main";
@@ -19,9 +19,6 @@ export default function WeddingPage() {
   const [introStage, setIntroStage] = useState<IntroStage>("envelope");
   const [isEnvelopeOpening, setIsEnvelopeOpening] = useState(false);
   const [isOpen, setIsOpen] = useState(false);
-
-  // public/envelope.mp4 ဖိုင် ထည့်ထားရင် true ပြောင်းပါ (မရှိသေးရင် false ထားပါ)
-  const useVideoEnvelope = true;
 
   const startBackgroundMusic = () => {
     const audio = (document.getElementById("bg-audio") ||
@@ -36,35 +33,28 @@ export default function WeddingPage() {
     }
   };
 
-  // Stage 1: စာအိတ်ကို နှိပ်လိုက်တာနဲ့ ဗီဒီယို/Animation စမယ် + သီချင်းစဖွင့်မယ်
+  // Stage 1: စာအိတ်ကို နှိပ်လိုက်တာနဲ့ ၄ ဖက်လုံး ဖြည်းဖြည်းချင်း ပွင့်မယ် + သီချင်းစဖွင့်မယ်
   const handleStartEnvelope = () => {
     if (isEnvelopeOpening) return;
     setIsEnvelopeOpening(true);
     startBackgroundMusic();
 
-    if (useVideoEnvelope) {
-      const vid = document.getElementById("envelope-video") as HTMLVideoElement | null;
-      if (vid) {
-        vid.play().catch(() => setIntroStage("names"));
-      }
-    } else {
-      setTimeout(() => {
-        setIntroStage("names");
-      }, 1500);
-    }
+    setTimeout(() => {
+      setIntroStage("names");
+    }, 6500);
   };
 
   // Stage 2 (Names) နဲ့ Stage 3 (Save The Date) အလိုအလျောက် ကူးပြောင်းမယ်
   useEffect(() => {
     if (introStage === "names") {
-      const timer = setTimeout(() => setIntroStage("save-the-date"), 3000);
+      const timer = setTimeout(() => setIntroStage("save-the-date"), 3200);
       return () => clearTimeout(timer);
     }
     if (introStage === "save-the-date") {
       const timer = setTimeout(() => {
         setIntroStage("main");
         setIsOpen(true);
-      }, 3200);
+      }, 3400);
       return () => clearTimeout(timer);
     }
   }, [introStage]);
@@ -94,79 +84,119 @@ export default function WeddingPage() {
           INTRO OVERLAY (Stage 1 -> Stage 2 -> Stage 3)
          ============================================================ */}
       <AnimatePresence mode="wait">
-        {/* STAGE 1: စာအိတ်ပွင့် Animation */}
+        {/* STAGE 1: 4-Flap Slow Opening Envelope */}
         {introStage === "envelope" && (
           <motion.div
             key="intro-envelope"
             exit={{ opacity: 0 }}
-            transition={{ duration: 0.7 }}
+            transition={{ duration: 1.1 }}
             onClick={handleStartEnvelope}
-            className="fixed inset-0 z-[80] flex items-center justify-center bg-[#FAF7EE] cursor-pointer overflow-hidden"
+            style={{ perspective: 1200 }}
+            className="fixed inset-0 z-[80] flex cursor-pointer items-center justify-center overflow-hidden bg-[#F5EFE2]"
           >
-            {useVideoEnvelope ? (
-              <>
-                <video
-                  id="envelope-video"
-                  src="/envelope.mp4"
-                  playsInline
-                  muted
-                  preload="auto"
-                  onEnded={() => setIntroStage("names")}
-                  className="h-full w-full object-cover"
-                />
-                {!isEnvelopeOpening && (
-                  <div className="absolute bottom-16 z-10 flex flex-col items-center gap-2">
-                    <span className="rounded-full border border-[#D8CBB8] bg-[#FAF7EE]/90 px-6 py-2.5 text-[11px] uppercase tracking-[0.25em] text-[#5C4D3C] shadow-md backdrop-blur-sm">
-                      ဖိတ်စာဖွင့်ရန် နှိပ်ပါ
-                    </span>
-                  </div>
-                )}
-              </>
-            ) : (
-              <>
-                <div className="absolute inset-0 bg-[#FAF7EE]" />
-                <motion.div
-                  animate={isEnvelopeOpening ? { x: "-100%", opacity: 0 } : { x: 0, opacity: 1 }}
-                  transition={{ duration: 1.4, ease: [0.22, 1, 0.36, 1] }}
-                  style={{ clipPath: "polygon(0 0, 52% 50%, 0 100%)" }}
-                  className="absolute inset-0 bg-gradient-to-r from-[#EAE5D7] to-[#F3EFE4] shadow-xl"
-                />
-                <motion.div
-                  animate={isEnvelopeOpening ? { x: "100%", opacity: 0 } : { x: 0, opacity: 1 }}
-                  transition={{ duration: 1.4, ease: [0.22, 1, 0.36, 1] }}
-                  style={{ clipPath: "polygon(100% 0, 48% 50%, 100% 100%)" }}
-                  className="absolute inset-0 bg-gradient-to-l from-[#EAE5D7] to-[#F3EFE4] shadow-xl"
-                />
-                <motion.div
-                  animate={isEnvelopeOpening ? { y: "100%", opacity: 0 } : { y: 0, opacity: 1 }}
-                  transition={{ duration: 1.4, ease: [0.22, 1, 0.36, 1] }}
-                  style={{ clipPath: "polygon(0 100%, 50% 48%, 100% 100%)" }}
-                  className="absolute inset-0 bg-gradient-to-t from-[#E5DFCF] to-[#F2EEE2] border-t border-[#9E8B76]/30"
-                />
-                <motion.div
-                  animate={isEnvelopeOpening ? { y: "-100%", opacity: 0 } : { y: 0, opacity: 1 }}
-                  transition={{ duration: 1.4, ease: [0.22, 1, 0.36, 1] }}
-                  style={{ clipPath: "polygon(0 0, 100% 0, 50% 54%)" }}
-                  className="absolute inset-0 bg-gradient-to-b from-[#ECE7D8] to-[#F6F3E8] shadow-md"
-                />
+            {/* 4-Flap 4.0s-4.5s Slow Opening Envelope */}
+            <div className="relative flex h-72 w-80 items-center justify-center rounded-xl border border-[#DFD2BC] bg-[#FAF6EC] shadow-2xl sm:h-80 sm:w-96">
+              {/* Inner Invitation Card */}
+              <motion.div
+                animate={
+                  isEnvelopeOpening
+                    ? { scale: 1.03, opacity: 1 }
+                    : { scale: 0.96, opacity: 0.95 }
+                }
+                transition={{ duration: 4.2, ease: "easeOut" }}
+                className="absolute inset-4 flex flex-col items-center justify-center rounded-lg border border-amber-300/70 bg-white p-5 text-center shadow-sm"
+              >
+                <p className="text-[10px] uppercase tracking-[0.28em] text-[#9A8468]">
+                  WEDDING INVITATION
+                </p>
+                <p className="mt-3 font-serif text-xl italic text-[#3B2F2F]">
+                  Shin Thant &amp; Aye Myat
+                </p>
+                <div className="my-3 h-px w-10 bg-amber-300/70" />
+                <p className="text-[10px] uppercase tracking-[0.25em] text-[#7A6855]">
+                  DEC 7, 2026
+                </p>
+              </motion.div>
 
-                {!isEnvelopeOpening && (
-                  <motion.div
-                    initial={{ opacity: 0, scale: 0.9 }}
-                    animate={{ opacity: 1, scale: 1 }}
-                    transition={{ duration: 0.7 }}
-                    className="relative z-10 flex flex-col items-center gap-3 text-center"
-                  >
-                    <div className="flex h-16 w-16 items-center justify-center rounded-full border border-[#C5B49E] bg-[#FAF7EE]/90 shadow-md">
-                      <Heart className="h-5 w-5 text-[#8C7A6B]" />
-                    </div>
-                    <span className="rounded-full border border-[#D8CBB8] bg-[#FAF7EE]/90 px-5 py-2 text-[11px] uppercase tracking-[0.25em] text-[#5C4D3C] shadow-sm">
-                      ဖိတ်စာဖွင့်ရန် နှိပ်ပါ
-                    </span>
-                  </motion.div>
-                )}
-              </>
-            )}
+              {/* Left Flap */}
+              <motion.div
+                animate={
+                  isEnvelopeOpening
+                    ? { rotateY: -175, opacity: 0 }
+                    : { rotateY: 0, opacity: 1 }
+                }
+                transition={{ duration: 4.0, delay: 0.5, ease: [0.25, 0.1, 0.25, 1] }}
+                style={{
+                  transformOrigin: "left",
+                  clipPath: "polygon(0 0, 52% 50%, 0 100%)",
+                }}
+                className="pointer-events-none absolute inset-0 z-10 rounded-l-xl bg-[#EFE6D5] shadow-sm"
+              />
+
+              {/* Right Flap */}
+              <motion.div
+                animate={
+                  isEnvelopeOpening
+                    ? { rotateY: 175, opacity: 0 }
+                    : { rotateY: 0, opacity: 1 }
+                }
+                transition={{ duration: 4.0, delay: 0.5, ease: [0.25, 0.1, 0.25, 1] }}
+                style={{
+                  transformOrigin: "right",
+                  clipPath: "polygon(100% 0, 48% 50%, 100% 100%)",
+                }}
+                className="pointer-events-none absolute inset-0 z-10 rounded-r-xl bg-[#EAE0CC] shadow-sm"
+              />
+
+              {/* Bottom Flap */}
+              <motion.div
+                animate={
+                  isEnvelopeOpening
+                    ? { rotateX: -175, opacity: 0 }
+                    : { rotateX: 0, opacity: 1 }
+                }
+                transition={{ duration: 4.3, delay: 0.7, ease: [0.25, 0.1, 0.25, 1] }}
+                style={{
+                  transformOrigin: "bottom",
+                  clipPath: "polygon(0 100%, 50% 48%, 100% 100%)",
+                }}
+                className="pointer-events-none absolute inset-0 z-20 rounded-b-xl bg-[#F4ECDC] shadow-inner"
+              />
+
+              {/* Top Flap */}
+              <motion.div
+                animate={
+                  isEnvelopeOpening
+                    ? { rotateX: 175, opacity: 0 }
+                    : { rotateX: 0, opacity: 1 }
+                }
+                transition={{ duration: 4.5, delay: 0.85, ease: [0.25, 0.1, 0.25, 1] }}
+                style={{
+                  transformOrigin: "top",
+                  clipPath: "polygon(0 0, 100% 0, 50% 54%)",
+                }}
+                className="pointer-events-none absolute inset-0 z-20 rounded-t-xl bg-gradient-to-b from-[#E5D7BE] to-[#EFE5D1] shadow-md"
+              />
+
+              {/* Gold Wax Seal Button */}
+              <motion.div
+                animate={
+                  isEnvelopeOpening
+                    ? { scale: 0.5, opacity: 0 }
+                    : { scale: [1, 1.06, 1], opacity: 1 }
+                }
+                transition={
+                  isEnvelopeOpening
+                    ? { duration: 1.5, ease: "easeOut" }
+                    : { duration: 2.6, repeat: Infinity, ease: "easeInOut" }
+                }
+                className="relative z-30 flex h-16 w-16 items-center justify-center rounded-full border-2 border-[#E6C77A] bg-gradient-to-br from-[#D4AF37] via-[#C59B27] to-[#9E7816] text-white shadow-lg"
+              >
+                <span className="font-serif text-sm font-semibold tracking-widest text-[#FFF8E7]">
+                  S&amp;A
+                </span>
+              </motion.div>
+            </div>
           </motion.div>
         )}
 
@@ -177,7 +207,7 @@ export default function WeddingPage() {
             initial={{ opacity: 0, y: 16 }}
             animate={{ opacity: 1, y: 0 }}
             exit={{ opacity: 0, y: -16 }}
-            transition={{ duration: 0.85, ease: "easeOut" }}
+            transition={{ duration: 0.9, ease: "easeOut" }}
             className="fixed inset-0 z-[80] flex flex-col justify-center bg-[#FAF7EE] px-8"
           >
             <div className="mx-auto w-full max-w-md">
@@ -227,7 +257,7 @@ export default function WeddingPage() {
             initial={{ opacity: 0, scale: 0.96 }}
             animate={{ opacity: 1, scale: 1 }}
             exit={{ opacity: 0 }}
-            transition={{ duration: 0.85, ease: "easeOut" }}
+            transition={{ duration: 0.9, ease: "easeOut" }}
             className="fixed inset-0 z-[80] flex flex-col items-center justify-center bg-[#FAF7EE] px-6 text-center"
           >
             <motion.p
