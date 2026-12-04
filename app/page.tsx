@@ -1,6 +1,6 @@
 "use client";
 
-import { useState, useEffect, useRef } from "react";
+import { useState, useRef } from "react";
 import { AnimatePresence, motion } from "framer-motion";
 import Hero from "@/components/Hero";
 import InvitationCard from "@/components/InvitationCard";
@@ -13,10 +13,8 @@ import RSVP from "@/components/RSVP";
 import { Phone } from "lucide-react";
 import ContactUs from "@/components/ContactUs";
 
-type IntroStage = "envelope" | "names" | "save-the-date" | "main";
-
 export default function WeddingPage() {
-  const [introStage, setIntroStage] = useState<IntroStage>("envelope");
+  const [showIntro, setShowIntro] = useState(true);
   const [isEnvelopeOpening, setIsEnvelopeOpening] = useState(false);
   const [isOpen, setIsOpen] = useState(false);
   const videoRef = useRef<HTMLVideoElement | null>(null);
@@ -34,7 +32,12 @@ export default function WeddingPage() {
     }
   };
 
-  // Stage 1: Full Screen ဗီဒီယိုကို နှိပ်လိုက်တာနဲ့ စဖွင့်မယ် + သီချင်းစဖွင့်မယ်
+  const finishIntro = () => {
+    setShowIntro(false);
+    setIsOpen(true);
+  };
+
+  // Full Screen ဗီဒီယိုကို နှိပ်လိုက်တာနဲ့ ဗီဒီယို စဖွင့်မယ် + စာသားတွေ ဗီဒီယိုပေါ် ပေါ်လာမယ်
   const handleStartEnvelope = () => {
     if (isEnvelopeOpening) return;
     setIsEnvelopeOpening(true);
@@ -42,27 +45,12 @@ export default function WeddingPage() {
 
     if (videoRef.current) {
       videoRef.current.play().catch(() => {
-        setIntroStage("names");
+        finishIntro();
       });
     } else {
-      setIntroStage("names");
+      finishIntro();
     }
   };
-
-  // Stage 2 (Names) နဲ့ Stage 3 (Save The Date) အလိုအလျောက် ကူးပြောင်းမယ်
-  useEffect(() => {
-    if (introStage === "names") {
-      const timer = setTimeout(() => setIntroStage("save-the-date"), 3200);
-      return () => clearTimeout(timer);
-    }
-    if (introStage === "save-the-date") {
-      const timer = setTimeout(() => {
-        setIntroStage("main");
-        setIsOpen(true);
-      }, 3400);
-      return () => clearTimeout(timer);
-    }
-  }, [introStage]);
 
   const handleOpenInvitation = () => {
     setIsOpen(true);
@@ -80,139 +68,90 @@ export default function WeddingPage() {
       data-theme="royal-gold"
       className="min-h-screen bg-[var(--theme-page)] text-[var(--theme-ink)] selection:bg-amber-100"
     >
-      {/* MusicPlayer ကို နောက်ကွယ်မှာ အသင့်ဖွင့်ထားမယ် (Main ရောက်မှ ခလုတ်မြင်ရမယ်) */}
-      <div className={introStage === "main" ? "block" : "hidden"}>
+      {/* MusicPlayer ကို နောက်ကွယ်မှာ အသင့်ဖွင့်ထားမယ် (Intro ပြီးမှ ခလုတ်မြင်ရမယ်) */}
+      <div className={!showIntro ? "block" : "hidden"}>
         <MusicPlayer />
       </div>
 
       {/* ============================================================
-          INTRO OVERLAY (Stage 1 -> Stage 2 -> Stage 3)
+          INTRO OVERLAY: Full Screen Video + Save The Date & Names Overlay
          ============================================================ */}
-      <AnimatePresence mode="wait">
-        {/* STAGE 1: Full Screen Envelope Opening Video */}
-        {introStage === "envelope" && (
+      <AnimatePresence>
+        {showIntro && (
           <motion.div
-            key="intro-envelope"
+            key="intro-video-overlay"
             exit={{ opacity: 0 }}
             transition={{ duration: 1.0 }}
             onClick={handleStartEnvelope}
             className="fixed inset-0 z-[80] flex cursor-pointer items-center justify-center overflow-hidden bg-[#F5EFE2]"
           >
+            {/* Full Screen Video */}
             <video
               ref={videoRef}
               src="/envelope.mp4"
               playsInline
               muted
               preload="auto"
-              onEnded={() => setIntroStage("names")}
-              onError={() => setIntroStage("names")}
+              onEnded={finishIntro}
+              onError={finishIntro}
               className="h-full w-full object-cover"
             />
 
+            {/* စာသားများ ကြည်လင်ထင်ရှားစေရန် အလင်းအမှောင် အလွှာပါး */}
+            <div
+              className={`pointer-events-none absolute inset-0 transition-opacity duration-1000 ${
+                isEnvelopeOpening ? "bg-[#FAF7EE]/45 backdrop-blur-[1px]" : "bg-black/10"
+              }`}
+            />
+
+            {/* မနှိပ်ရသေးခင် အောက်ခြေခလုတ် */}
             {!isEnvelopeOpening && (
               <div className="pointer-events-none absolute inset-x-0 bottom-14 z-10 flex justify-center">
-                <span className="rounded-full border border-[#D8CBB8] bg-[#FAF7EE]/90 px-6 py-2.5 text-[11px] font-medium uppercase tracking-[0.25em] text-[#5C4D3C] shadow-md backdrop-blur-xs">
+                <span className="rounded-full border border-[#D8CBB8] bg-[#FAF7EE]/95 px-6 py-2.5 text-[11px] font-medium uppercase tracking-[0.25em] text-[#5C4D3C] shadow-md backdrop-blur-xs">
                   ဖိတ်စာဖွင့်ရန် နှိပ်ပါ
                 </span>
               </div>
             )}
-          </motion.div>
-        )}
 
-        {/* STAGE 2: စုံတွဲနာမည် Intro Slide */}
-        {introStage === "names" && (
-          <motion.div
-            key="intro-names"
-            initial={{ opacity: 0, y: 16 }}
-            animate={{ opacity: 1, y: 0 }}
-            exit={{ opacity: 0, y: -16 }}
-            transition={{ duration: 0.9, ease: "easeOut" }}
-            className="fixed inset-0 z-[80] flex flex-col justify-center bg-[#FAF7EE] px-8"
-          >
-            <div className="mx-auto w-full max-w-md">
-              <motion.p
-                initial={{ opacity: 0 }}
-                animate={{ opacity: 1 }}
-                transition={{ delay: 0.2, duration: 0.7 }}
-                className="mb-7 text-[11px] uppercase tracking-[0.28em] text-[#8C7A6B]"
+            {/* ဗီဒီယို စပွင့်တာနဲ့ ဗီဒီယိုပေါ်မှာ ပေါ်လာမယ့် Save The Date နဲ့ စုံတွဲနာမည် */}
+            {isEnvelopeOpening && (
+              <motion.div
+                initial={{ opacity: 0, scale: 0.96, y: 14 }}
+                animate={{ opacity: 1, scale: 1, y: 0 }}
+                transition={{ delay: 1.2, duration: 1.1, ease: "easeOut" }}
+                className="pointer-events-none relative z-20 mx-auto max-w-lg px-6 text-center"
               >
-                TO THE WEDDING OF
-              </motion.p>
+                <p className="mb-3 text-[11px] font-semibold uppercase tracking-[0.35em] text-[#6E5A44] drop-shadow-xs">
+                  SAVE THE DATE
+                </p>
 
-              <motion.h1
-                initial={{ opacity: 0, x: -16 }}
-                animate={{ opacity: 1, x: 0 }}
-                transition={{ delay: 0.5, duration: 0.8 }}
-                className="text-left font-serif text-3xl italic text-[#3B2F2F] sm:text-4xl"
-              >
-                Shin Thant Ko Ko
-              </motion.h1>
+                <h1 className="font-serif text-3xl italic leading-snug text-[#2B211E] drop-shadow-sm sm:text-5xl">
+                  Shin Thant Ko Ko
+                  <span className="my-1.5 block font-serif text-xl not-italic text-[#8C7A6B] sm:text-2xl">
+                    &amp;
+                  </span>
+                  Aye Myat Noe Min
+                </h1>
 
-              <motion.p
-                initial={{ opacity: 0, scale: 0.8 }}
-                animate={{ opacity: 1, scale: 1 }}
-                transition={{ delay: 0.9, duration: 0.6 }}
-                className="my-4 text-center font-serif text-xl italic text-[#8C7A6B]"
-              >
-                &amp;
-              </motion.p>
+                <div className="mx-auto my-4 h-px w-14 bg-[#8C7A6B]/60" />
 
-              <motion.h1
-                initial={{ opacity: 0, x: 16 }}
-                animate={{ opacity: 1, x: 0 }}
-                transition={{ delay: 1.2, duration: 0.8 }}
-                className="text-right font-serif text-3xl italic text-[#3B2F2F] sm:text-4xl"
-              >
-                Aye Myat Noe Min
-              </motion.h1>
-            </div>
-          </motion.div>
-        )}
+                <p className="text-sm font-semibold uppercase tracking-[0.28em] text-[#2B211E] sm:text-base">
+                  DEC 7, 2026
+                </p>
 
-        {/* STAGE 3: Save The Date Slide */}
-        {introStage === "save-the-date" && (
-          <motion.div
-            key="intro-save-the-date"
-            initial={{ opacity: 0, scale: 0.96 }}
-            animate={{ opacity: 1, scale: 1 }}
-            exit={{ opacity: 0 }}
-            transition={{ duration: 0.9, ease: "easeOut" }}
-            className="fixed inset-0 z-[80] flex flex-col items-center justify-center bg-[#FAF7EE] px-6 text-center"
-          >
-            <motion.p
-              initial={{ opacity: 0, y: 10 }}
-              animate={{ opacity: 1, y: 0 }}
-              transition={{ delay: 0.2, duration: 0.7 }}
-              className="mb-4 text-xs uppercase tracking-[0.32em] text-[#8C7A6B]"
-            >
-              SAVE THE DATE
-            </motion.p>
-
-            <motion.h2
-              initial={{ opacity: 0, y: 12 }}
-              animate={{ opacity: 1, y: 0 }}
-              transition={{ delay: 0.5, duration: 0.7 }}
-              className="mb-5 text-3xl font-semibold tracking-[0.2em] text-[#2B211E] sm:text-4xl"
-            >
-              DEC 7, 2026
-            </motion.h2>
-
-            <motion.p
-              initial={{ opacity: 0 }}
-              animate={{ opacity: 1 }}
-              transition={{ delay: 0.9, duration: 0.8 }}
-              className="text-xs uppercase tracking-[0.24em] text-[#6E5D4F]"
-            >
-              CEREMON BALLROOM , MANDALAY
-            </motion.p>
+                <p className="mt-1.5 text-[11px] uppercase tracking-[0.22em] text-[#5C4D3C]">
+                  CEREMON BALLROOM , MANDALAY
+                </p>
+              </motion.div>
+            )}
           </motion.div>
         )}
       </AnimatePresence>
 
       {/* ============================================================
-          STAGE 4: Intro အဆင့် (၃) ဆင့်လုံး ပြီးမှသာ ဒီ Web ကြီး စပေါ်မည်
+          MAIN CONTENT: Intro ဗီဒီယို ပြီးတာနဲ့ တိုက်ရိုက်ပေါ်မည်
          ============================================================ */}
-      {introStage === "main" && (
+      {!showIntro && (
         <motion.div
           initial={{ opacity: 0 }}
           animate={{ opacity: 1 }}
