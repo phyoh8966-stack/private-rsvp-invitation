@@ -12,7 +12,6 @@ export type RSVPEntry = {
   name: string;
   attendance: string;
   guests: string;
-  food: string;
   phone: string;
   wish: string;
   submittedAt: string;
@@ -36,7 +35,6 @@ export default function RSVP() {
       name: String(formData.get("name") ?? "").trim(),
       attendance: String(formData.get("attendance") ?? ""),
       guests: String(formData.get("guests") ?? "1"),
-      food: String(formData.get("food") ?? "အထူးရွေးချယ်ရန်မရှိပါ"),
       phone: String(formData.get("phone") ?? "").trim(),
       wish: String(formData.get("wish") ?? "").trim(),
       submittedAt: new Date().toISOString(),
@@ -120,36 +118,20 @@ export default function RSVP() {
             </div>
           </fieldset>
 
-          <div className="grid grid-cols-2 gap-4">
-            <label className="text-xs text-stone-600">
-              တက်ရောက်မည့် လူဦးရေ
-              <select
-                name="guests"
-                defaultValue="1"
-                className="mt-2 w-full border-b border-stone-300 bg-transparent py-3 text-sm outline-none focus:border-[var(--theme-accent)]"
-              >
-                {[1, 2, 3, 4, 5, 6].map((number) => (
-                  <option key={number} value={number}>
-                    {number} ဦး
-                  </option>
-                ))}
-              </select>
-            </label>
-
-            <label className="text-xs text-stone-600">
-              အစားအသောက် ရွေးချယ်မှု
-              <select
-                name="food"
-                defaultValue="အထူးရွေးချယ်ရန်မရှိပါ"
-                className="mt-2 w-full border-b border-stone-300 bg-transparent py-3 text-sm outline-none focus:border-[var(--theme-accent)]"
-              >
-                <option value="အထူးရွေးချယ်ရန်မရှိပါ">အထူးရွေးချယ်ရန်မရှိပါ</option>
-                <option value="သက်သတ်လွတ် (Vegetarian)">သက်သတ်လွတ် (Vegetarian)</option>
-                <option value="သက်သတ်လွတ် (Vegan)">သက်သတ်လွတ် (Vegan)</option>
-                <option value="အခြား အစားအသောက်လိုအပ်ချက်">အခြား အစားအသောက်လိုအပ်ချက်</option>
-              </select>
-            </label>
-          </div>
+          <label className="block text-xs text-stone-600">
+            တက်ရောက်မည့် လူဦးရေ
+            <select
+              name="guests"
+              defaultValue="1"
+              className="mt-2 w-full border-b border-stone-300 bg-transparent py-3 text-sm outline-none focus:border-[var(--theme-accent)]"
+            >
+              {[1, 2, 3, 4, 5, 6].map((number) => (
+                <option key={number} value={number}>
+                  {number} ဦး
+                </option>
+              ))}
+            </select>
+          </label>
 
           <label className="block text-xs text-stone-600">
             ဆက်သွယ်ရန် ဖုန်းနံပါတ်

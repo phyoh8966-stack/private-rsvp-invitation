@@ -37,7 +37,7 @@ export default function LoveNote() {
               မေတ္တာမင်္ဂလာအဖြာဖြာဖြင့်
             </p>
             <p className="font-display mt-2 text-base font-semibold text-stone-800 sm:text-lg">
-              မောင်ခုပ်လမ်းထွန်း & မချယ်ရီလွင်
+              မောင်ရှင်းသန့်ကိုကို နှင့် မအေးမြတ်နိုးမင်း
             </p>
           </div>
         </motion.div>

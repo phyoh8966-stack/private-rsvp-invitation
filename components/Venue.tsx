@@ -1,11 +1,9 @@
 "use client";
 
 import { motion } from "framer-motion";
-import { Calendar, Clock, MapPin, Navigation } from "lucide-react";
+import { Calendar, Clock, MapPin } from "lucide-react";
 
 export default function Venue() {
-  const mapUrl = "https://maps.app.goo.gl/xASwtFoJ8qmdb3J59?g_st=iv";
-
   return (
     <section className="bg-[var(--theme-page)] px-4 py-16 sm:px-6 sm:py-24">
       <div className="mx-auto max-w-xl">
@@ -40,7 +38,7 @@ export default function Venue() {
                     နေ့ရက်နှင့် အချိန်
                   </h3>
                   <p className="mt-1 text-sm font-medium text-stone-700 sm:text-base">
-                    ၂၀၂၇ ခုနှစ်၊ ဇန်နဝါရီလ ၁ ရက် (သောကြာနေ့)
+                    ၂၀၂၆ ခုနှစ်၊ ဒီဇင်ဘာလ ၇ ရက် (တနင်္လာနေ့)
                   </p>
                   <div className="mt-4 space-y-2.5 border-t border-stone-200/60 pt-3.5">
                     <div className="flex items-center gap-2.5 text-xs sm:text-sm font-semibold text-stone-700">
@@ -63,26 +61,14 @@ export default function Venue() {
                     ကျင်းပမည့် နေရာ
                   </h3>
                   <p className="mt-1.5 font-medium text-stone-800 text-sm sm:text-base">
-                    ၆၉ x ၂၇ ထောင့်၊ သတ္တမနေ့အသင်းတော်
+                    Ceremon Ballroom
                   </p>
                   <p className="mt-0.5 text-xs sm:text-sm text-stone-600">
-                    ချမ်းအေးသာစံမြို့နယ်၊ မန္တလေးတိုင်း။
+                    ချမ်းအေးသာစံမြို့နယ်၊ မန္တလေးမြို့။
                   </p>
                 </div>
               </div>
             </div>
-          </div>
-
-          <div className="mt-8 text-center">
-            <a
-              href={mapUrl}
-              target="_blank"
-              rel="noopener noreferrer"
-              className="inline-flex items-center justify-center gap-2 rounded-full bg-[var(--theme-accent-strong)] px-7 py-3 text-xs font-medium text-white shadow-md transition-all duration-200 hover:bg-[var(--theme-accent)] hover:shadow-lg active:scale-95 sm:text-sm"
-            >
-              <Navigation className="h-4 w-4" />
-              <span>Google Maps ဖြင့် လမ်းညွှန်ကြည့်ရန်</span>
-            </a>
           </div>
         </motion.div>
       </div>
