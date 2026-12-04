@@ -18,6 +18,7 @@ type IntroStage = "envelope" | "names" | "save-the-date" | "main";
 export default function WeddingPage() {
   const [introStage, setIntroStage] = useState<IntroStage>("envelope");
   const [isEnvelopeOpening, setIsEnvelopeOpening] = useState(false);
+  const [showMonogram, setShowMonogram] = useState(true);
   const [isOpen, setIsOpen] = useState(false);
   const videoRef = useRef<HTMLVideoElement | null>(null);
 
@@ -34,11 +35,16 @@ export default function WeddingPage() {
     }
   };
 
-  // Stage 1: Full Screen ဗီဒီယိုကို နှိပ်လိုက်တာနဲ့ စဖွင့်မယ် + သီချင်းစဖွင့်မယ်
+  // Stage 1: Full Screen ဗီဒီယိုကို နှိပ်လိုက်တာနဲ့ စဖွင့်မယ် + S & A ဖြည်းဖြည်းတက်ရင်း 2.5s မှာ ပျောက်မယ်
   const handleStartEnvelope = () => {
     if (isEnvelopeOpening) return;
     setIsEnvelopeOpening(true);
     startBackgroundMusic();
+
+    // 2.5 စက္ကန့် (2500ms) ပြည့်တာနဲ့ S & A ပျောက်သွားမယ်
+    setTimeout(() => {
+      setShowMonogram(false);
+    }, 2500);
 
     if (videoRef.current) {
       videoRef.current.play().catch(() => {
@@ -89,7 +95,7 @@ export default function WeddingPage() {
           INTRO OVERLAY (Stage 1 -> Stage 2 -> Stage 3)
          ============================================================ */}
       <AnimatePresence mode="wait">
-        {/* STAGE 1: Full Screen Envelope Opening Video + S & A (Top 10%) */}
+        {/* STAGE 1: Full Screen Envelope Opening Video + S & A */}
         {introStage === "envelope" && (
           <motion.div
             key="intro-envelope"
@@ -109,26 +115,42 @@ export default function WeddingPage() {
               className="absolute inset-0 z-0 h-full w-full object-cover"
             />
 
-            {/* Video ပေါ် အပေါ် 10% (top-[10%]) နေရာမှာ Font အလှ၊ ဆိုဒ်ကြီးကြီးနဲ့ S & A */}
-            {!isEnvelopeOpening && (
-              <>
+            {/* Video ပေါ် အပေါ် 10% နေရာမှာ S & A (နှိပ်လိုက်တာနဲ့ ဖြည်းဖြည်းတက်ရင်း 2.5s မှာ ပျောက်မယ်) */}
+            <AnimatePresence>
+              {showMonogram && (
                 <motion.div
                   initial={{ opacity: 0, y: -10 }}
-                  animate={{ opacity: 1, y: 0 }}
-                  transition={{ duration: 0.9, ease: "easeOut" }}
+                  animate={
+                    isEnvelopeOpening
+                      ? { opacity: [1, 1, 0], y: -14 }
+                      : { opacity: 1, y: 0 }
+                  }
+                  exit={{ opacity: 0 }}
+                  transition={
+                    isEnvelopeOpening
+                      ? { duration: 2.7, times: [0, 0.4, 1], ease: "linear" }
+                      : { duration: 0.5, ease: "easeOut" }
+                  }
                   className="pointer-events-none absolute inset-x-0 top-[10%] z-10 flex flex-col items-center justify-center text-center"
                 >
                   <span className="font-display italic text-5xl font-normal tracking-[0.18em] text-[#FFFDF7] drop-shadow-[0_3px_12px_rgba(43,33,30,0.65)] sm:text-6xl">
-                    S <span className="text-3xl sm:text-4xl text-[#F5DF9B]">&amp;</span> A
+                    S{" "}
+                    <span className="text-3xl text-[#F5DF9B] sm:text-4xl">
+                      &amp;
+                    </span>{" "}
+                    A
                   </span>
                 </motion.div>
+              )}
+            </AnimatePresence>
 
-                <div className="pointer-events-none absolute inset-x-0 bottom-14 z-10 flex justify-center">
-                  <span className="rounded-full border border-[#D8CBB8] bg-[#FAF7EE]/90 px-6 py-2.5 text-[11px] font-medium uppercase tracking-[0.25em] text-[#5C4D3C] shadow-md backdrop-blur-xs">
-                    ဖိတ်စာဖွင့်ရန် နှိပ်ပါ
-                  </span>
-                </div>
-              </>
+            {/* မနှိပ်ရသေးခင် အောက်ခြေခလုတ် */}
+            {!isEnvelopeOpening && (
+              <div className="pointer-events-none absolute inset-x-0 bottom-14 z-10 flex justify-center">
+                <span className="rounded-full border border-[#D8CBB8] bg-[#FAF7EE]/90 px-6 py-2.5 text-[11px] font-medium uppercase tracking-[0.25em] text-[#5C4D3C] shadow-md backdrop-blur-xs">
+                  ဖိတ်စာဖွင့်ရန် နှိပ်ပါ
+                </span>
+              </div>
             )}
           </motion.div>
         )}
