@@ -12,11 +12,11 @@ export type RSVPEntry = {
   name: string;
   attendance: string;
   guests: string;
+  food?: string;
   phone: string;
   wish: string;
   submittedAt: string;
 };
-
 export default function RSVP() {
   const [submitting, setSubmitting] = useState(false);
   const [submitted, setSubmitted] = useState(false);

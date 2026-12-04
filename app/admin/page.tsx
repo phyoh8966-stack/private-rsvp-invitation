@@ -145,11 +145,6 @@ function AdminDashboardContent() {
                       ? `တက်ရောက်မည် (${item.guests} ဦး)`
                       : "မတက်ရောက်နိုင်ပါ"}
                   </span>
-                  {item.food && item.food !== "အထူးရွေးချယ်ရန်မရှိပါ" && (
-                    <span className="rounded-full bg-amber-100 px-2.5 py-0.5 text-xs text-amber-800">
-                      {item.food}
-                    </span>
-                  )}
                 </div>
                 {item.wish && (
                   <p className="rounded-r border-l-2 border-amber-400 bg-amber-50/70 py-1.5 pl-3 text-sm text-stone-700">
