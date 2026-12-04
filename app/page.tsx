@@ -271,8 +271,8 @@ export default function WeddingPage() {
                 <WeddingGift />
                 <Gallery />
                 <RSVP />
+                <ContactUs />                
                 <LoveNote />
-                <ContactUs />
 
                 {/* အောက်ဆုံး Footer */}
                 <footer className="border-t border-stone-200/60 bg-[var(--theme-soft)] py-12 text-center">
